@@ -141,9 +141,13 @@ stamp-h[1-9]
 /tests/package.m4
 /tests/tableau_test_error
 /tests/tableau_test_handle
+/tests/tableau_test_io
 /tests/tableau_test_notify
+/tests/tableau_test_query
 /tests/tableau_test_security_values
+/tests/tableau_test_string
 /tests/tableau_test_support
+/tests/tableau_test_values
 /tests/tableau_test_values_table
 /tests/test_inputs_*.at
 /tests/test_library

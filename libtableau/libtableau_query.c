@@ -24,8 +24,6 @@
 #include <memory.h>
 #include <types.h>
 
-#include <libtableau/definitions.h>
-
 #include "libtableau_definitions.h"
 #include "libtableau_handle.h"
 #include "libtableau_io.h"
@@ -51,7 +49,7 @@ int libtableau_query_parse_tableau_header(
 	const char *bridge_channel_type   = "Unknown";
 	static char *function             = "libtableau_query_parse_tableau_header";
 	char *true_false_string           = NULL;
-	size_t bridge_channel_type_length = 0;
+	size_t bridge_channel_type_length = 7;
 	size_t true_false_string_length   = 0;
 	ssize_t value_string_length       = 0;
 	uint8_t digit                     = 0;
@@ -125,7 +123,7 @@ int libtableau_query_parse_tableau_header(
 
 	if( digit >= 100 )
 	{
-		value_string[ value_string_iterator++ ] = (uint8_t) '0' + (uint8_t) ( digit / 10 );
+		value_string[ value_string_iterator++ ] = (uint8_t) '0' + (uint8_t) ( digit / 100 );
 
 		digit %= 100;
 	}
@@ -346,7 +344,9 @@ int libtableau_query_parse_tableau_header(
 	 */
 	value_string_iterator = 0;
 
-	for( value_iterator = 0; value_iterator < 8; value_iterator++ )
+	for( value_iterator = 0;
+	     value_iterator < 8;
+	     value_iterator++ )
 	{
 		digit = ( tableau_header->bridge_serial_number[ value_iterator ] >> 4 ) & 0x0f;
 
@@ -645,7 +645,7 @@ int libtableau_query_parse_tableau_header(
 	value_string_length = libtableau_string_trim_copy(
 	                       value_string,
 	                       tableau_header->drive_revision_number,
-	                       20,
+	                       8,
 	                       error );
 
 	if( value_string_length < 0 )

@@ -84,7 +84,12 @@ int libtableau_security_values_initialize(
 		 "%s: unable to clear security values.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *security_values );
+
+		*security_values = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 

@@ -60,11 +60,19 @@ void usage_fprint(
 	{
 		return;
 	}
-	fprintf( stream, "Usage: tableaucontrol [ -hvV ] source\n\n" );
+	fprintf(
+	 stream,
+	 "Usage: tableaucontrol [ -hvV ] source\n\n" );
 
-	fprintf( stream, "\t-h: shows this help\n" );
-	fprintf( stream, "\t-v: verbose output to stderr\n" );
-	fprintf( stream, "\t-V: print version\n" );
+	fprintf(
+	 stream,
+	 "\t-h: shows this help\n" );
+	fprintf(
+	 stream,
+	 "\t-v: verbose output to stderr\n" );
+	fprintf(
+	 stream,
+	 "\t-V: print version\n" );
 }
 
 /* The main program
@@ -258,9 +266,9 @@ int main( int argc, char * const argv[] )
 			else
 			{
 				result = tableautools_input_determine_yes_no(
-					  fixed_string_variable,
-					  (uint8_t *) &input_confirmed,
-					  &error );
+				          fixed_string_variable,
+				          (uint8_t *) &input_confirmed,
+				          &error );
 
 				if( result != 1 )
 				{
@@ -274,7 +282,7 @@ int main( int argc, char * const argv[] )
 					 "Selected option not supported, please try again or terminate using Ctrl^C.\n" );
 				}
 			}
-	        }
+		}
 		if( input_confirmed != 0 )
 		{
 			if( libtableau_handle_remove_dco(

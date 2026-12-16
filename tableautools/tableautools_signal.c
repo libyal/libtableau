@@ -35,7 +35,7 @@
 
 #if defined( WINAPI )
 
-void (*tableautools_signal_signal_handler)( tableautools_signal_t ) = NULL;
+void (*tableautools_signal_signal_handler)(tableautools_signal_t) = NULL;
 
 /* Signal handler for Ctrl+C or Ctrl+Break signals
  */
@@ -75,7 +75,7 @@ void tableautools_signal_initialize_memory_debug(
 	/* Get the current state of the flag and store it in a temporary variable
 	 */
 	flag = _CrtSetDbgFlag(
-	         _CRTDBG_REPORT_FLAG );
+	        _CRTDBG_REPORT_FLAG );
 
 	/* Turn on client block identifiers and automatic leak detection
 	 */
@@ -93,7 +93,7 @@ void tableautools_signal_initialize_memory_debug(
  * Returns 1 if successful or -1 on error
  */
 int tableautools_signal_attach(
-     void (*signal_handler)( tableautools_signal_t ),
+     void (*signal_handler)(tableautools_signal_t),
      libcerror_error_t **error )
 {
 	static char *function = "tableautools_signal_attach";
@@ -150,7 +150,7 @@ int tableautools_signal_attach(
 	 * no practical effect.
 	 */
 	_configthreadlocale(
-	  _ENABLE_PER_THREAD_LOCALE );
+	 _ENABLE_PER_THREAD_LOCALE );
 
 	/* Set the current thread locale to the user default
 	 * ANSI code page.
@@ -163,7 +163,7 @@ int tableautools_signal_attach(
 	 * to use the same code page as the previous call to setlocale.
 	 */
 	_setmbcp(
-	  _MB_CP_LOCALE );
+	 _MB_CP_LOCALE );
 
 #endif /* defined( LOCALE_SUPPORT ) */
 
@@ -202,7 +202,7 @@ int tableautools_signal_detach(
  * Returns 1 if successful or -1 on error
  */
 int tableautools_signal_attach(
-     void (*signal_handler)( tableautools_signal_t ),
+     void (*signal_handler)(tableautools_signal_t),
      libcerror_error_t **error )
 {
 	static char *function = "tableautools_signal_attach";

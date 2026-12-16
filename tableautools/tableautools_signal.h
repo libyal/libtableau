@@ -58,7 +58,7 @@ void tableautools_signal_initialize_memory_debug(
 #endif /* defined( WINAPI ) */
 
 int tableautools_signal_attach(
-     void (*signal_handler)( tableautools_signal_t ),
+     void (*signal_handler)(tableautools_signal_t),
      libcerror_error_t **error );
 
 int tableautools_signal_detach(

@@ -20,7 +20,7 @@
  */
 
 #include <common.h>
-#include <narrow_string.h>
+#include <memory.h>
 #include <types.h>
 
 #include "libtableau_libcerror.h"
@@ -73,6 +73,12 @@ ssize_t libtableau_string_trim_copy(
 
 		return( -1 );
 	}
+	if( source_length == 0 )
+	{
+		destination[ 0 ] = 0;
+
+		return( 0 );
+	}
 	for( first_character = 0;
 	     first_character < (ssize_t) source_length;
 	     first_character++ )
@@ -93,16 +99,18 @@ ssize_t libtableau_string_trim_copy(
 			break;
 		}
 	}
-	if( last_character <= first_character )
+	if( last_character < first_character )
 	{
+		destination[ 0 ] = 0;
+
 		return( 0 );
 	}
 	last_character -= first_character - 1;
 
-	if( narrow_string_copy(
+	if( memory_copy(
 	     destination,
 	     &( source[ first_character ] ),
-	     last_character ) != NULL )
+	     (size_t) last_character ) == NULL )
 	{
 		libcerror_error_set(
 		 error,
@@ -113,7 +121,7 @@ ssize_t libtableau_string_trim_copy(
 
 		return( -1 );
 	}
-	destination[ last_character + 1 ] = 0;
+	destination[ last_character ] = 0;
 
 	return( last_character );
 }

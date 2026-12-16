@@ -72,7 +72,8 @@ int tableau_test_notify_set_stream(
 
 	/* Test error cases
 	 */
-/* TODO test libcnotify_stream_set failure */
+	/* TODO test libcnotify_stream_set failure
+	 */
 
 	return( 1 );
 
@@ -177,7 +178,8 @@ int tableau_test_notify_stream_close(
 
 	/* Test error cases
 	 */
-/* TODO test libcnotify_stream_close failure */
+	/* TODO test libcnotify_stream_close failure
+	 */
 
 	return( 1 );
 
@@ -207,19 +209,19 @@ int main(
 
 	TABLEAU_TEST_RUN(
 	 "libtableau_notify_set_verbose",
-	 tableau_test_notify_set_verbose )
+	 tableau_test_notify_set_verbose );
 
 	TABLEAU_TEST_RUN(
 	 "libtableau_notify_set_stream",
-	 tableau_test_notify_set_stream )
+	 tableau_test_notify_set_stream );
 
 	TABLEAU_TEST_RUN(
 	 "libtableau_notify_stream_open",
-	 tableau_test_notify_stream_open )
+	 tableau_test_notify_stream_open );
 
 	TABLEAU_TEST_RUN(
 	 "libtableau_notify_stream_close",
-	 tableau_test_notify_stream_close )
+	 tableau_test_notify_stream_close );
 
 	return( EXIT_SUCCESS );
 

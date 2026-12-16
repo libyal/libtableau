@@ -214,7 +214,7 @@ int libtableau_handle_free(
 		if( internal_handle->file_descriptor != -1 )
 		{
 			if( libtableau_handle_close(
-			     *handle,
+			     (libtableau_handle_t *) internal_handle,
 			     error ) != 0 )
 			{
 				libcerror_error_set(
@@ -323,7 +323,7 @@ int libtableau_handle_open(
 	                                    1,
 	                                    libcnotify_verbose );
 
-	if( internal_handle->file_descriptor == -1 )
+	if( internal_handle->file_descriptor < 0 )
 	{
 		libcerror_system_set_error(
 		 error,
@@ -526,14 +526,14 @@ int libtableau_handle_open_wide(
 		 "%s: unable to set narrow filename.",
 		 function );
 
-		return( -1 );
+		goto on_error;
 	}
 	internal_handle->file_descriptor = scsi_pt_open_device(
 	                                    narrow_filename,
 	                                    1,
 	                                    libcnotify_verbose );
 
-	if( internal_handle->file_descriptor == -1 )
+	if( internal_handle->file_descriptor < 0 )
 	{
 		libcerror_system_set_error(
 		 error,
@@ -545,6 +545,9 @@ int libtableau_handle_open_wide(
 
 		goto on_error;
 	}
+	memory_free(
+	 narrow_filename );
+
 	return( 1 );
 
 on_error:
@@ -646,14 +649,14 @@ int libtableau_handle_query(
      libtableau_handle_t *handle,
      libcerror_error_t **error )
 {
-	tableau_query_t tableau_query;
-
 	uint8_t recv_buffer[ LIBTABLEAU_RECV_SIZE ];
 	uint8_t sense_buffer[ LIBTABLEAU_SENSE_SIZE ];
+	uint8_t tableau_query_data[ sizeof( tableau_query_t ) ];
 
 	libtableau_internal_handle_t *internal_handle = NULL;
 	tableau_header_t *tableau_header              = NULL;
 	tableau_page_t *tableau_page                  = NULL;
+	tableau_query_t *tableau_query                = NULL;
 	static char *function                         = "libtableau_handle_query";
 	ssize_t recv_buffer_offset                    = 0;
 	int result                                    = 0;
@@ -683,7 +686,7 @@ int libtableau_handle_query(
 		return( -1 );
 	}
 	if( memory_set(
-	     &tableau_query,
+	     tableau_query_data,
 	     0,
 	     sizeof( tableau_query_t ) ) == NULL )
 	{
@@ -724,13 +727,15 @@ int libtableau_handle_query(
 
 		return( -1 );
 	}
-	tableau_query.opcode        = TABLEAU_QUERY_SCSI_OPCODE;
-	tableau_query.subcommand    = TABLEAU_QUERY_SUBCOMMAND_QUERY;
-	tableau_query.response_size = LIBTABLEAU_RECV_SIZE;
+	tableau_query = (tableau_query_t *) tableau_query_data;
+
+	tableau_query->opcode        = TABLEAU_QUERY_SCSI_OPCODE;
+	tableau_query->subcommand    = TABLEAU_QUERY_SUBCOMMAND_QUERY;
+	tableau_query->response_size = LIBTABLEAU_RECV_SIZE;
 
 	result = libtableau_io_send_command(
 	          internal_handle->file_descriptor,
-	          (uint8_t *) &tableau_query,
+	          tableau_query_data,
 	          6,
 	          recv_buffer,
 	          LIBTABLEAU_RECV_SIZE,
@@ -753,7 +758,7 @@ int libtableau_handle_query(
 
 	if( libtableau_query_parse_tableau_header(
 	     tableau_header,
-             internal_handle->values_table,
+	     internal_handle->values_table,
 	     error ) != 1 )
 	{
 		libcerror_error_set(
@@ -1131,12 +1136,12 @@ int libtableau_handle_remove_dco(
      libtableau_handle_t *handle,
      libcerror_error_t **error )
 {
-	tableau_query_t tableau_query;
-
 	uint8_t recv_buffer[ LIBTABLEAU_RECV_SIZE ];
 	uint8_t sense_buffer[ LIBTABLEAU_SENSE_SIZE ];
+	uint8_t tableau_query_data[ sizeof( tableau_query_t ) ];
 
 	libtableau_internal_handle_t *internal_handle = NULL;
+	tableau_query_t *tableau_query                = NULL;
 	static char *function                         = "libtableau_handle_remove_dco";
 	int result                                    = 0;
 
@@ -1191,7 +1196,7 @@ int libtableau_handle_remove_dco(
 		return( 0 );
 	}
 	if( memory_set(
-	     &tableau_query,
+	     tableau_query_data,
 	     0,
 	     sizeof( tableau_query_t ) ) == NULL )
 	{
@@ -1204,11 +1209,13 @@ int libtableau_handle_remove_dco(
 
 		return( -1 );
 	}
-	tableau_query.opcode     = TABLEAU_QUERY_SCSI_OPCODE;
-	tableau_query.subcommand = TABLEAU_QUERY_SUBCOMMAND_REMOVE_DCO;
+	tableau_query = (tableau_query_t *) tableau_query_data;
+
+	tableau_query->opcode     = TABLEAU_QUERY_SCSI_OPCODE;
+	tableau_query->subcommand = TABLEAU_QUERY_SUBCOMMAND_REMOVE_DCO;
 
 	if( memory_copy(
-	     &( tableau_query.dco_challenge_key ),
+	     tableau_query->dco_challenge_key,
 	     internal_handle->security_values->dco_challenge_key,
 	     4 ) == NULL )
 	{
@@ -1223,7 +1230,7 @@ int libtableau_handle_remove_dco(
 	}
 	result = libtableau_io_send_command(
 	          internal_handle->file_descriptor,
-	          (uint8_t *) &tableau_query,
+	          tableau_query_data,
 	          12,
 	          recv_buffer,
 	          LIBTABLEAU_RECV_SIZE,

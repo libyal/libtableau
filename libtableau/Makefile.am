@@ -28,9 +28,9 @@ libtableau_la_SOURCES = \
 	libtableau_string.c libtableau_string.h \
 	libtableau_support.c libtableau_support.h \
 	libtableau_types.h \
+	libtableau_unused.h \
 	libtableau_values.c libtableau_values.h \
 	libtableau_values_table.c libtableau_values_table.h \
-	libtableau_unused.h \
 	tableau_header.h \
 	tableau_page.h \
 	tableau_query.h

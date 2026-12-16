@@ -88,7 +88,12 @@ int info_handle_initialize(
 		 "%s: unable to clear info handle.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *info_handle );
+
+		*info_handle = NULL;
+
+		return( -1 );
 	}
 	if( libtableau_handle_initialize(
 	     &( ( *info_handle )->input_handle ),
@@ -832,7 +837,7 @@ int info_handle_device_fprint(
 	 "\nDrive security information\n" );
 
 	fprintf(
-	info_handle->notify_stream,
+	 info_handle->notify_stream,
 	 "\tHPA support:" );
 
 	result = libtableau_handle_get_value_drive_hpa_support(
@@ -1041,10 +1046,10 @@ int info_handle_device_fprint(
 	}
 	else if( result == 1 )
 	{
-        	fprintf(
+		fprintf(
 		 info_handle->notify_stream,
 		 "\tNumber of sectors:\t%" PRIu32 "\n",
-	         number_of_sectors );
+		 number_of_sectors );
 	}
 	result = libtableau_handle_get_hpa_number_of_sectors(
 	          info_handle->input_handle,
@@ -1064,10 +1069,10 @@ int info_handle_device_fprint(
 	}
 	else if( result == 1 )
 	{
-        	fprintf(
+		fprintf(
 		 info_handle->notify_stream,
 		 "\tHPA number of sectors:\t%" PRIu32 "\n",
-	         number_of_sectors );
+		 number_of_sectors );
 	}
 	result = libtableau_handle_get_dco_number_of_sectors(
 	          info_handle->input_handle,
@@ -1087,10 +1092,10 @@ int info_handle_device_fprint(
 	}
 	else if( result == 1 )
 	{
-        	fprintf(
+		fprintf(
 		 info_handle->notify_stream,
 		 "\tDCO number of sectors:\t%" PRIu32 "\n",
-	         number_of_sectors );
+		 number_of_sectors );
 	}
 	/* TODO print additional information
 	 */

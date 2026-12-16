@@ -22,8 +22,8 @@
 #include <common.h>
 #include <file_stream.h>
 #include <narrow_string.h>
-#include <types.h>
 #include <system_string.h>
+#include <types.h>
 #include <wide_string.h>
 
 #include "tableautools_input.h"
@@ -275,7 +275,7 @@ int tableautools_input_get_fixed_string_variable(
 			     value_iterator++ )
 			{
 				value_length = system_string_length(
-						values[ value_iterator ] );
+				                values[ value_iterator ] );
 
 				if( ( value_length == (size_t) input_length )
 				 && ( system_string_compare(

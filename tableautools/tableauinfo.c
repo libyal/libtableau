@@ -97,6 +97,13 @@ void tableauinfo_signal_handler(
 	}
 }
 
+static const tableautools_option_t tableauinfo_options[ 4 ] = {
+	{ 'h', NULL, "shows this help" },
+	{ 'v', NULL, "verbose output to stderr" },
+	{ 'V', NULL, "print version" },
+	{ 0, "source", "the source device" }
+};
+
 /* The main program
  */
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
@@ -105,22 +112,14 @@ int wmain( int argc, wchar_t * const argv[] )
 int main( int argc, char * const argv[] )
 #endif
 {
-	const char *description    = \
-		"Use tableauinfo to determine information about a Tableau write blocker.";
-
-	tableautools_option_t options[ ] = {
-		{ 'h', NULL, "shows this help" },
-		{ 'v', NULL, "verbose output to stderr" },
-		{ 'V', NULL, "print version" },
-		{ 0, "source", "the source device" },
-	};
 	system_character_t options_string[ 32 ];
 
+	const char *description    = "Use tableauinfo to determine information about a Tableau write blocker.";
 	libtableau_error_t *error  = NULL;
 	system_character_t *source = NULL;
 	char *program              = "tableauinfo";
 	system_integer_t option    = 0;
-	int number_of_options      = (int) ( sizeof( options ) / sizeof( tableautools_option_t ) );
+	int number_of_options      = 4;
 	int verbose                = 0;
 
 #if defined( __MINGW32__ ) && defined( HAVE_MINGW_BINMODE )
@@ -159,7 +158,7 @@ int main( int argc, char * const argv[] )
 	 program );
 
 	if( tableautools_getopt_get_options_string(
-	     options,
+	     tableauinfo_options,
 	     number_of_options,
 	     options_string,
 	     32 ) != 1 )
@@ -188,7 +187,7 @@ int main( int argc, char * const argv[] )
 				 stdout,
 				 program,
 				 description,
-				 options,
+				 tableauinfo_options,
 				 number_of_options );
 
 				return( EXIT_FAILURE );
@@ -198,7 +197,7 @@ int main( int argc, char * const argv[] )
 				 stdout,
 				 program,
 				 description,
-				 options,
+				 tableauinfo_options,
 				 number_of_options );
 
 				return( EXIT_SUCCESS );
@@ -225,7 +224,7 @@ int main( int argc, char * const argv[] )
 		 stdout,
 		 program,
 		 description,
-		 options,
+		 tableauinfo_options,
 		 number_of_options );
 
 		return( EXIT_FAILURE );

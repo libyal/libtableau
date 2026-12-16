@@ -36,8 +36,8 @@ extern "C" {
 
 #define TABLEAU_HEADER_FLAG_WRITE_ERROR_REPORTING	(uint8_t) 0x08
 #define TABLEAU_HEADER_FLAG_WRITE_BLOCKED_REPORTING	(uint8_t) 0x04
-#define TABLEAU_HEADER_FLAG_WRITE_PERMITTED             (uint8_t) 0x02
-#define TABLEAU_HEADER_FLAG_DEBUG_FIRMWARE              (uint8_t) 0x01
+#define TABLEAU_HEADER_FLAG_WRITE_PERMITTED		(uint8_t) 0x02
+#define TABLEAU_HEADER_FLAG_DEBUG_FIRMWARE		(uint8_t) 0x01
 
 typedef struct tableau_header tableau_header_t;
 

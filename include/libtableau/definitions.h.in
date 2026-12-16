@@ -19,8 +19,8 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-#if !defined( _LIBTABLEAU_DEFINIONS_H )
-#define _LIBTABLEAU_DEFINIONS_H
+#if !defined( _LIBTABLEAU_DEFINITIONS_H )
+#define _LIBTABLEAU_DEFINITIONS_H
 
 #include <libtableau/types.h>
 
@@ -40,9 +40,9 @@ enum LIBTABLEAU_ACCESS_FLAGS
 	LIBTABLEAU_ACCESS_FLAG_READ	= 0x01
 };
 
-/* The libnlk file access macros
+/* The libtableau file access macros
  */
 #define LIBTABLEAU_OPEN_READ		( LIBTABLEAU_ACCESS_FLAG_READ )
 
-#endif /* !defined( _LIBTABLEAU_DEFINIONS_H ) */
+#endif /* !defined( _LIBTABLEAU_DEFINITIONS_H ) */
 

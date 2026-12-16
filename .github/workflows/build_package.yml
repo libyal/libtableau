@@ -61,7 +61,7 @@ jobs:
         dnf install -y dnf-plugins-core langpacks-en
     - name: Install build dependencies
       run: |
-        dnf install -y @development-tools autoconf automake gettext-devel git libtool make pkg-config rpm-build
+        dnf install -y @development-tools autoconf automake gettext-devel git libtool make pkg-config rpm-build sg3_utils-libs
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false

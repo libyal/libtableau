@@ -34,8 +34,8 @@
 
 #include "libtableau_definitions.h"
 #include "libtableau_libcerror.h"
-#include "libtableau_values_table.h"
 #include "libtableau_string.h"
+#include "libtableau_values_table.h"
 
 /* Creates values table
  * Make sure the value values_table is referencing, is set to NULL
@@ -327,7 +327,7 @@ int libtableau_values_table_resize(
 	new_size     = number_of_values * sizeof( char * );
 
 	if( ( current_size > (size_t) SSIZE_MAX )
-	 || ( new_size > (ssize_t) SSIZE_MAX ) )
+	 || ( new_size > (size_t) SSIZE_MAX ) )
 	{
 		libcerror_error_set(
 		 error,
@@ -355,20 +355,20 @@ int libtableau_values_table_resize(
 	}
 	values_table->identifiers = reallocation;
 
-        if( memory_set(
-             &( values_table->identifiers[ values_table->number_of_values ] ),
-             0,
-             ( new_size - current_size ) ) == NULL )
-        {
+	if( memory_set(
+	     &( values_table->identifiers[ values_table->number_of_values ] ),
+	     0,
+	     ( new_size - current_size ) ) == NULL )
+	{
 		libcerror_error_set(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_MEMORY,
 		 LIBCERROR_MEMORY_ERROR_SET_FAILED,
-                 "%s: unable to clear identifiers.",
-                 function );
+		 "%s: unable to clear identifiers.",
+		 function );
 
-                return( -1 );
-        }
+		return( -1 );
+	}
 	reallocation = (char **) memory_reallocate(
 	                          values_table->values,
 	                          new_size );
@@ -386,20 +386,20 @@ int libtableau_values_table_resize(
 	}
 	values_table->values = reallocation;
 
-        if( memory_set(
-             &( values_table->values[ values_table->number_of_values ] ),
-             0,
-             ( new_size - current_size ) ) == NULL )
-        {
+	if( memory_set(
+	     &( values_table->values[ values_table->number_of_values ] ),
+	     0,
+	     ( new_size - current_size ) ) == NULL )
+	{
 		libcerror_error_set(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_MEMORY,
 		 LIBCERROR_MEMORY_ERROR_SET_FAILED,
-                 "%s: unable to clear values.",
-                 function );
+		 "%s: unable to clear values.",
+		 function );
 
-                return( -1 );
-        }
+		return( -1 );
+	}
 	values_table->number_of_values = number_of_values;
 
 	return( 1 );
@@ -612,7 +612,7 @@ int libtableau_values_table_get_identifier(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_VALUE_MISSING,
-		 "%s: missing identifier for value index: %" PRIu32 ".",
+		 "%s: missing identifier for value index: %d.",
 		 function,
 		 value_index );
 
@@ -795,6 +795,17 @@ int libtableau_values_table_get_value_by_identifier(
 
 		return( -1 );
 	}
+	if( identifier == NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
+		 "%s: invalid identifier.",
+		 function );
+
+		return( -1 );
+	}
 	if( string == NULL )
 	{
 		libcerror_error_set(
@@ -910,6 +921,17 @@ int libtableau_values_table_set_value(
 
 		return( -1 );
 	}
+	if( identifier == NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
+		 "%s: invalid identifier.",
+		 function );
+
+		return( -1 );
+	}
 	value_index = libtableau_values_table_get_index(
 	               values_table,
 	               identifier,
@@ -942,7 +964,7 @@ int libtableau_values_table_set_value(
 			 "%s: unable to resize values table.",
 			 function );
 
-			goto on_error;
+			return( -1 );
 		}
 		if( libtableau_values_table_set_identifier(
 		     values_table,

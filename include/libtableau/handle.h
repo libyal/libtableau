@@ -24,7 +24,7 @@
 
 #include <libtableau/types.h>
 
-#ifdef __cplusplus
+#if defined( __cplusplus )
 extern "C" {
 #endif
 
@@ -32,9 +32,9 @@ extern "C" {
 
 typedef intptr_t libtableau_handle_t;
 
-#ifdef __cplusplus
+#if defined( __cplusplus )
 }
 #endif
 
-#endif
+#endif /* !defined( _LIBTABLEAU_HANDLE_H ) */
 

@@ -1,6 +1,6 @@
 # Tests library functions and types.
 
-$LibraryTests = "error notify handle security_values support values_table"
+$LibraryTests = "error handle io notify query security_values string support values values_table"
 $LibraryTestsWithInput = ""
 $OptionSets = "" -split " "
 

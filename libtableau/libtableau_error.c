@@ -77,7 +77,7 @@ int libtableau_error_sprint(
  */
 int libtableau_error_backtrace_fprint(
      libtableau_error_t *error,
-      FILE *stream )
+     FILE *stream )
 {
 	int print_count = 0;
 

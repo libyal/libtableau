@@ -280,16 +280,16 @@ void tableautools_getopt_usage_fprint(
       const tableautools_option_t *options,
       int number_of_options )
 {
-	const tableautools_option_t *option   = NULL;
-	size_t description_length          = 0;
-	size_t largest_string_length       = 0;
-	size_t line_length                 = 0;
-	size_t maximum_line_length         = 80;
-	size_t prefix_length               = 0;
-	size_t string_length               = 0;
-	int number_of_options_without_name = 0;
-	int option_index                   = 0;
-	int print_count                    = 0;
+	const tableautools_option_t *option = NULL;
+	size_t description_length           = 0;
+	size_t largest_string_length        = 0;
+	size_t line_length                  = 0;
+	size_t maximum_line_length          = 80;
+	size_t prefix_length                = 0;
+	size_t string_length                = 0;
+	int number_of_options_without_name  = 0;
+	int option_index                    = 0;
+	int print_count                     = 0;
 
 	if( stream == NULL )
 	{
@@ -524,8 +524,8 @@ int tableautools_getopt_get_options_string(
      size_t options_string_size )
 {
 	const tableautools_option_t *option = NULL;
-	size_t options_string_index      = 0;
-	int option_index                 = 0;
+	size_t options_string_index         = 0;
+	int option_index                    = 0;
 
 	if( options == NULL )
 	{
