@@ -35,7 +35,7 @@
 
 #if defined( WINAPI )
 
-void (*tableautools_signal_signal_handler)(tableautools_signal_t) = NULL;
+void (*tableautools_signal_signal_handler)( tableautools_signal_t ) = NULL;
 
 /* Signal handler for Ctrl+C or Ctrl+Break signals
  */
@@ -93,7 +93,7 @@ void tableautools_signal_initialize_memory_debug(
  * Returns 1 if successful or -1 on error
  */
 int tableautools_signal_attach(
-     void (*signal_handler)(tableautools_signal_t),
+     void (*signal_handler)( tableautools_signal_t ),
      libcerror_error_t **error )
 {
 	static char *function = "tableautools_signal_attach";
@@ -202,7 +202,7 @@ int tableautools_signal_detach(
  * Returns 1 if successful or -1 on error
  */
 int tableautools_signal_attach(
-     void (*signal_handler)(tableautools_signal_t),
+     void (*signal_handler)( tableautools_signal_t ),
      libcerror_error_t **error )
 {
 	static char *function = "tableautools_signal_attach";

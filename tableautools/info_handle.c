@@ -103,7 +103,7 @@ int info_handle_initialize(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_INITIALIZE_FAILED,
-		 "%s: unable to initialize intput handle.",
+		 "%s: unable to initialize input handle.",
 		 function );
 
 		goto on_error;
