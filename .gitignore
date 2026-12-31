@@ -147,6 +147,11 @@ stamp-h[1-9]
 /tests/tableau_test_security_values
 /tests/tableau_test_string
 /tests/tableau_test_support
+/tests/tableau_test_tools_getopt
+/tests/tableau_test_tools_info_handle
+/tests/tableau_test_tools_input
+/tests/tableau_test_tools_output
+/tests/tableau_test_tools_signal
 /tests/tableau_test_values
 /tests/tableau_test_values_table
 /tests/test_inputs_*.at

@@ -27,6 +27,7 @@
 #include <stdlib.h>
 #endif
 
+#include "tableau_test_function_hooks.h"
 #include "tableau_test_libcerror.h"
 #include "tableau_test_libtableau.h"
 #include "tableau_test_macros.h"
@@ -70,10 +71,61 @@ int tableau_test_notify_set_stream(
 	 "error",
 	 error );
 
+#if defined( TABLEAU_TEST_FUNCTION_HOOKS )
 	/* Test error cases
 	 */
-	/* TODO test libcnotify_stream_set failure
+	result = libtableau_notify_stream_open(
+	          "notify_stream.log",
+	          &error );
+
+	TABLEAU_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	TABLEAU_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	tableau_test_fclose_attempts_before_fail = 0;
+
+	result = libtableau_notify_set_stream(
+	          NULL,
+	          &error );
+
+	if( tableau_test_fclose_attempts_before_fail != -1 )
+	{
+		tableau_test_fclose_attempts_before_fail = -1;
+	}
+	else
+	{
+		TABLEAU_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		TABLEAU_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+	/* Close the stream left open by the failed close attempt
 	 */
+	result = libtableau_notify_stream_close(
+	          &error );
+
+	TABLEAU_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	TABLEAU_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+#endif /* defined( TABLEAU_TEST_FUNCTION_HOOKS ) */
 
 	return( 1 );
 
@@ -176,10 +228,60 @@ int tableau_test_notify_stream_close(
 	 "error",
 	 error );
 
+#if defined( TABLEAU_TEST_FUNCTION_HOOKS )
 	/* Test error cases
 	 */
-	/* TODO test libcnotify_stream_close failure
+	result = libtableau_notify_stream_open(
+	          "notify_stream.log",
+	          &error );
+
+	TABLEAU_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	TABLEAU_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	tableau_test_fclose_attempts_before_fail = 0;
+
+	result = libtableau_notify_stream_close(
+	          &error );
+
+	if( tableau_test_fclose_attempts_before_fail != -1 )
+	{
+		tableau_test_fclose_attempts_before_fail = -1;
+	}
+	else
+	{
+		TABLEAU_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		TABLEAU_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+	/* Close the stream left open by the failed close attempt
 	 */
+	result = libtableau_notify_stream_close(
+	          &error );
+
+	TABLEAU_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	TABLEAU_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+#endif /* defined( TABLEAU_TEST_FUNCTION_HOOKS ) */
 
 	return( 1 );
 

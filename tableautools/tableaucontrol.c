@@ -25,8 +25,6 @@
 #include <system_string.h>
 #include <types.h>
 
-#include <stdio.h>
-
 #if defined( HAVE_FCNTL_H ) || defined( WINAPI )
 #include <fcntl.h>
 #endif
@@ -141,8 +139,8 @@ int main( int argc, char * const argv[] )
 			default:
 				fprintf(
 				 stderr,
-				 "Invalid argument: %s\n",
-				 argv[ optind ] );
+				 "Invalid argument: %" PRIs_SYSTEM "\n",
+				 argv[ optind - 1 ] );
 
 				usage_fprint(
 				 stdout );
@@ -196,15 +194,23 @@ int main( int argc, char * const argv[] )
 		 stderr,
 		 "Unable to initialize libtableau handle.\n" );
 
-		return( EXIT_FAILURE );
+		goto on_error;
 	}
 	/* Open the device
 	 */
+#if defined( HAVE_WIDE_SYSTEM_CHARACTER )
+	if( libtableau_handle_open_wide(
+	     handle,
+	     source,
+	     LIBTABLEAU_OPEN_READ,
+	     &error ) != 1 )
+#else
 	if( libtableau_handle_open(
 	     handle,
 	     source,
 	     LIBTABLEAU_OPEN_READ,
 	     &error ) != 1 )
+#endif
 	{
 		fprintf(
 		 stderr,

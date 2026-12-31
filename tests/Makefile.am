@@ -1,3 +1,5 @@
+AUTOMAKE_OPTIONS = subdir-objects
+
 AM_CPPFLAGS = \
 	-I../include -I$(top_srcdir)/include \
 	-I../common -I$(top_srcdir)/common \
@@ -13,7 +15,8 @@ BUILT_SOURCES = package.m4
 
 check_AUTOTESTS = \
 	test_library \
-	test_manpages
+	test_manpages \
+	test_tools
 
 check_PROGRAMS = \
 	tableau_test_error \
@@ -24,6 +27,11 @@ check_PROGRAMS = \
 	tableau_test_security_values \
 	tableau_test_string \
 	tableau_test_support \
+	tableau_test_tools_getopt \
+	tableau_test_tools_info_handle \
+	tableau_test_tools_input \
+	tableau_test_tools_output \
+	tableau_test_tools_signal \
 	tableau_test_values \
 	tableau_test_values_table
 
@@ -70,6 +78,7 @@ tableau_test_io_LDADD = \
 	@LIBCERROR_LIBADD@
 
 tableau_test_notify_SOURCES = \
+	tableau_test_function_hooks.c tableau_test_function_hooks.h \
 	tableau_test_libcerror.h \
 	tableau_test_libtableau.h \
 	tableau_test_macros.h \
@@ -124,6 +133,66 @@ tableau_test_support_SOURCES = \
 
 tableau_test_support_LDADD = \
 	../libtableau/libtableau.la
+
+tableau_test_tools_getopt_SOURCES = \
+	../tableautools/tableautools_getopt.c ../tableautools/tableautools_getopt.h \
+	tableau_test_macros.h \
+	tableau_test_tools_getopt.c \
+	tableau_test_unused.h
+
+tableau_test_tools_getopt_LDADD = \
+	@LIBCNOTIFY_LIBADD@ \
+	../libtableau/libtableau.la \
+	@LIBCERROR_LIBADD@
+
+tableau_test_tools_info_handle_SOURCES = \
+	../tableautools/info_handle.c ../tableautools/info_handle.h \
+	tableau_test_libcerror.h \
+	tableau_test_libtableau.h \
+	tableau_test_macros.h \
+	tableau_test_memory.c tableau_test_memory.h \
+	tableau_test_tools_info_handle.c \
+	tableau_test_unused.h
+
+tableau_test_tools_info_handle_LDADD = \
+	../libtableau/libtableau.la \
+	@LIBCERROR_LIBADD@
+
+tableau_test_tools_input_SOURCES = \
+	../tableautools/tableautools_input.c ../tableautools/tableautools_input.h \
+	tableau_test_libcerror.h \
+	tableau_test_macros.h \
+	tableau_test_tools_input.c \
+	tableau_test_unused.h
+
+tableau_test_tools_input_LDADD = \
+	../libtableau/libtableau.la \
+	@LIBCERROR_LIBADD@
+
+tableau_test_tools_output_SOURCES = \
+	../tableautools/tableautools_output.c ../tableautools/tableautools_output.h \
+	tableau_test_function_hooks.c tableau_test_function_hooks.h \
+	tableau_test_libcerror.h \
+	tableau_test_macros.h \
+	tableau_test_tools_output.c \
+	tableau_test_unused.h
+
+tableau_test_tools_output_LDADD = \
+	../libtableau/libtableau.la \
+	@LIBCERROR_LIBADD@ \
+	@LIBINTL@
+
+tableau_test_tools_signal_SOURCES = \
+	../tableautools/tableautools_signal.c ../tableautools/tableautools_signal.h \
+	tableau_test_function_hooks.c tableau_test_function_hooks.h \
+	tableau_test_libcerror.h \
+	tableau_test_macros.h \
+	tableau_test_tools_signal.c \
+	tableau_test_unused.h
+
+tableau_test_tools_signal_LDADD = \
+	../libtableau/libtableau.la \
+	@LIBCERROR_LIBADD@
 
 tableau_test_values_SOURCES = \
 	tableau_test_libcerror.h \
@@ -195,17 +264,28 @@ test_manpages: \
 	package.m4 \
 	test_manpages.at
 
+test_tools: \
+	package.m4 \
+	test_macros.at \
+	test_tools.at
+
 EXTRA_DIST = \
 	package.m4 \
 	test_library.at \
 	test_macros.at \
-	test_manpages.at
+	test_manpages.at \
+	test_tools.at
 
 CLEANFILES = \
 	$(check_AUTOTESTS) \
 	*.exe \
 	*.tmp \
-	notify_stream.log
+	notify_stream.log \
+	tableau_test_tools_getopt.log \
+	tableau_test_tools_info_handle.log \
+	tableau_test_tools_input.in \
+	tableau_test_tools_input.log \
+	tableau_test_tools_output.log
 
 DISTCLEANFILES = \
 	*.log \

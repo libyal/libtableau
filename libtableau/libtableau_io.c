@@ -79,7 +79,7 @@ int libtableau_io_send_command(
 
 		return( -1 );
 	}
-	if( size_command > (ssize_t) SSIZE_MAX )
+	if( size_command > (size_t) SSIZE_MAX )
 	{
 		libcerror_error_set(
 		 error,
@@ -101,7 +101,7 @@ int libtableau_io_send_command(
 
 		return( -1 );
 	}
-	if( size_response > (ssize_t) SSIZE_MAX )
+	if( size_response > (size_t) SSIZE_MAX )
 	{
 		libcerror_error_set(
 		 error,
@@ -123,7 +123,7 @@ int libtableau_io_send_command(
 
 		return( -1 );
 	}
-	if( size_sense > (ssize_t) SSIZE_MAX )
+	if( size_sense > (size_t) SSIZE_MAX )
 	{
 		libcerror_error_set(
 		 error,

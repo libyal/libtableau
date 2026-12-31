@@ -271,6 +271,10 @@ int libtableau_handle_open(
 	libtableau_internal_handle_t *internal_handle = NULL;
 	static char *function                         = "libtableau_handle_open";
 
+#if defined( HAVE_SCSI_SG_PT_H )
+	int file_descriptor                           = -1;
+#endif
+
 	if( handle == NULL )
 	{
 		libcerror_error_set(
@@ -318,12 +322,12 @@ int libtableau_handle_open(
 		return( -1 );
 	}
 #if defined( HAVE_SCSI_SG_PT_H )
-	internal_handle->file_descriptor = scsi_pt_open_device(
-	                                    filename,
-	                                    1,
-	                                    libcnotify_verbose );
+	file_descriptor = scsi_pt_open_device(
+	                   filename,
+	                   1,
+	                   libcnotify_verbose );
 
-	if( internal_handle->file_descriptor < 0 )
+	if( file_descriptor < 0 )
 	{
 		libcerror_system_set_error(
 		 error,
@@ -335,6 +339,8 @@ int libtableau_handle_open(
 
 		return( -1 );
 	}
+	internal_handle->file_descriptor = file_descriptor;
+
 	return( 1 );
 #else
 	libcerror_error_set(
@@ -367,6 +373,7 @@ int libtableau_handle_open_wide(
 	char *narrow_filename                         = NULL;
 	size_t filename_length                        = 0;
 	size_t narrow_filename_size                   = 0;
+	int file_descriptor                           = -1;
 	int result                                    = 0;
 #endif
 
@@ -528,12 +535,12 @@ int libtableau_handle_open_wide(
 
 		goto on_error;
 	}
-	internal_handle->file_descriptor = scsi_pt_open_device(
-	                                    narrow_filename,
-	                                    1,
-	                                    libcnotify_verbose );
+	file_descriptor = scsi_pt_open_device(
+	                   narrow_filename,
+	                   1,
+	                   libcnotify_verbose );
 
-	if( internal_handle->file_descriptor < 0 )
+	if( file_descriptor < 0 )
 	{
 		libcerror_system_set_error(
 		 error,
@@ -547,6 +554,8 @@ int libtableau_handle_open_wide(
 	}
 	memory_free(
 	 narrow_filename );
+
+	internal_handle->file_descriptor = file_descriptor;
 
 	return( 1 );
 

@@ -117,6 +117,8 @@ int tableau_test_query_parse_tableau_header(
 	libcerror_error_t *error                = NULL;
 	libtableau_values_table_t *values_table = NULL;
 	tableau_header_t *tableau_header        = NULL;
+	void *memcpy_result                     = NULL;
+	void *memset_result                     = NULL;
 	int result                              = 0;
 
 #if defined( HAVE_TABLEAU_TEST_MEMORY )
@@ -166,13 +168,14 @@ int tableau_test_query_parse_tableau_header(
 	 "error",
 	 error );
 
-	if( memory_set(
-	     header_data,
-	     0,
-	     sizeof( tableau_header_t ) ) == NULL )
-	{
-		goto on_error;
-	}
+	memset_result = memory_set(
+	                 header_data,
+	                 0,
+	                 sizeof( tableau_header_t ) );
+
+	TABLEAU_TEST_ASSERT_IS_NOT_NULL(
+	 "memset_result",
+	 memset_result );
 	tableau_header = (tableau_header_t *) header_data;
 
 	tableau_header->response_size     = (uint8_t) sizeof( tableau_header_t );
@@ -185,69 +188,78 @@ int tableau_test_query_parse_tableau_header(
 	                                  | TABLEAU_HEADER_FLAG_WRITE_BLOCKED_REPORTING
 	                                  | TABLEAU_HEADER_FLAG_WRITE_ERROR_REPORTING;
 
-	if( memory_copy(
-	     tableau_header->bridge_serial_number,
-	     serial_bytes,
-	     8 ) == NULL )
-	{
-		goto on_error;
-	}
-	if( memory_copy(
-	     tableau_header->bridge_vendor,
-	     "Tableau ",
-	     8 ) == NULL )
-	{
-		goto on_error;
-	}
-	if( memory_copy(
-	     tableau_header->bridge_model,
-	     " T35es  ",
-	     8 ) == NULL )
-	{
-		goto on_error;
-	}
-	if( memory_copy(
-	     tableau_header->bridge_firmware_date,
-	     "Jan 01 2020 ",
-	     12 ) == NULL )
-	{
-		goto on_error;
-	}
-	if( memory_copy(
-	     tableau_header->bridge_firmware_time,
-	     " 12:34:56   ",
-	     12 ) == NULL )
-	{
-		goto on_error;
-	}
-	if( memory_copy(
-	     tableau_header->drive_vendor,
-	     "  WDC   ",
-	     8 ) == NULL )
-	{
-		goto on_error;
-	}
-	if( memory_copy(
-	     tableau_header->drive_model,
-	     " WD5000AAKS                 ",
-	     28 ) == NULL )
-	{
-		goto on_error;
-	}
-	if( memory_copy(
-	     tableau_header->drive_serial_number,
-	     " WD-WCAS81234567    ",
-	     20 ) == NULL )
-	{
-		goto on_error;
-	}
-	if( memory_copy(
-	     tableau_header->drive_revision_number,
-	     " 01.03B ",
-	     8 ) == NULL )
-	{
-		goto on_error;
-	}
+	memcpy_result = memory_copy(
+	                 tableau_header->bridge_serial_number,
+	                 serial_bytes,
+	                 8 );
+
+	TABLEAU_TEST_ASSERT_IS_NOT_NULL(
+	 "memcpy_result",
+	 memcpy_result );
+	memcpy_result = memory_copy(
+	                 tableau_header->bridge_vendor,
+	                 "Tableau ",
+	                 8 );
+
+	TABLEAU_TEST_ASSERT_IS_NOT_NULL(
+	 "memcpy_result",
+	 memcpy_result );
+	memcpy_result = memory_copy(
+	                 tableau_header->bridge_model,
+	                 " T35es  ",
+	                 8 );
+
+	TABLEAU_TEST_ASSERT_IS_NOT_NULL(
+	 "memcpy_result",
+	 memcpy_result );
+	memcpy_result = memory_copy(
+	                 tableau_header->bridge_firmware_date,
+	                 "Jan 01 2020 ",
+	                 12 );
+
+	TABLEAU_TEST_ASSERT_IS_NOT_NULL(
+	 "memcpy_result",
+	 memcpy_result );
+	memcpy_result = memory_copy(
+	                 tableau_header->bridge_firmware_time,
+	                 " 12:34:56   ",
+	                 12 );
+
+	TABLEAU_TEST_ASSERT_IS_NOT_NULL(
+	 "memcpy_result",
+	 memcpy_result );
+	memcpy_result = memory_copy(
+	                 tableau_header->drive_vendor,
+	                 "  WDC   ",
+	                 8 );
+
+	TABLEAU_TEST_ASSERT_IS_NOT_NULL(
+	 "memcpy_result",
+	 memcpy_result );
+	memcpy_result = memory_copy(
+	                 tableau_header->drive_model,
+	                 " WD5000AAKS                 ",
+	                 28 );
+
+	TABLEAU_TEST_ASSERT_IS_NOT_NULL(
+	 "memcpy_result",
+	 memcpy_result );
+	memcpy_result = memory_copy(
+	                 tableau_header->drive_serial_number,
+	                 " WD-WCAS81234567    ",
+	                 20 );
+
+	TABLEAU_TEST_ASSERT_IS_NOT_NULL(
+	 "memcpy_result",
+	 memcpy_result );
+	memcpy_result = memory_copy(
+	                 tableau_header->drive_revision_number,
+	                 " 01.03B ",
+	                 8 );
+
+	TABLEAU_TEST_ASSERT_IS_NOT_NULL(
+	 "memcpy_result",
+	 memcpy_result );
 
 	/* Test regular case: 3-digit stepping, 2-digit channel index, PATA, all flags set
 	 */
@@ -265,132 +277,164 @@ int tableau_test_query_parse_tableau_header(
 	 "error",
 	 error );
 
+	result = tableau_test_query_check_value(
+	          values_table,
+	          "bridge_firmware_stepping",
+	          "123" );
+
 	TABLEAU_TEST_ASSERT_EQUAL_INT(
 	 "bridge_firmware_stepping",
-	 tableau_test_query_check_value(
-	  values_table,
-	  "bridge_firmware_stepping",
-	  "123" ),
+	 result,
 	 1 );
+
+	result = tableau_test_query_check_value(
+	          values_table,
+	          "bridge_channel_index",
+	          "12" );
 
 	TABLEAU_TEST_ASSERT_EQUAL_INT(
 	 "bridge_channel_index",
-	 tableau_test_query_check_value(
-	  values_table,
-	  "bridge_channel_index",
-	  "12" ),
+	 result,
 	 1 );
+
+	result = tableau_test_query_check_value(
+	          values_table,
+	          "bridge_channel_type",
+	          "PATA" );
 
 	TABLEAU_TEST_ASSERT_EQUAL_INT(
 	 "bridge_channel_type",
-	 tableau_test_query_check_value(
-	  values_table,
-	  "bridge_channel_type",
-	  "PATA" ),
+	 result,
 	 1 );
+
+	result = tableau_test_query_check_value(
+	          values_table,
+	          "bridge_debug_firmware",
+	          "true" );
 
 	TABLEAU_TEST_ASSERT_EQUAL_INT(
 	 "bridge_debug_firmware",
-	 tableau_test_query_check_value(
-	  values_table,
-	  "bridge_debug_firmware",
-	  "true" ),
+	 result,
 	 1 );
+
+	result = tableau_test_query_check_value(
+	          values_table,
+	          "bridge_mode_read_only",
+	          "false" );
 
 	TABLEAU_TEST_ASSERT_EQUAL_INT(
 	 "bridge_mode_read_only",
-	 tableau_test_query_check_value(
-	  values_table,
-	  "bridge_mode_read_only",
-	  "false" ),
+	 result,
 	 1 );
+
+	result = tableau_test_query_check_value(
+	          values_table,
+	          "bridge_report_read_only",
+	          "true" );
 
 	TABLEAU_TEST_ASSERT_EQUAL_INT(
 	 "bridge_report_read_only",
-	 tableau_test_query_check_value(
-	  values_table,
-	  "bridge_report_read_only",
-	  "true" ),
+	 result,
 	 1 );
+
+	result = tableau_test_query_check_value(
+	          values_table,
+	          "bridge_report_write_error",
+	          "true" );
 
 	TABLEAU_TEST_ASSERT_EQUAL_INT(
 	 "bridge_report_write_error",
-	 tableau_test_query_check_value(
-	  values_table,
-	  "bridge_report_write_error",
-	  "true" ),
+	 result,
 	 1 );
+
+	result = tableau_test_query_check_value(
+	          values_table,
+	          "bridge_serial_number",
+	          "0123456789abcdef" );
 
 	TABLEAU_TEST_ASSERT_EQUAL_INT(
 	 "bridge_serial_number",
-	 tableau_test_query_check_value(
-	  values_table,
-	  "bridge_serial_number",
-	  "0123456789abcdef" ),
+	 result,
 	 1 );
+
+	result = tableau_test_query_check_value(
+	          values_table,
+	          "bridge_vendor",
+	          "Tableau" );
 
 	TABLEAU_TEST_ASSERT_EQUAL_INT(
 	 "bridge_vendor",
-	 tableau_test_query_check_value(
-	  values_table,
-	  "bridge_vendor",
-	  "Tableau" ),
+	 result,
 	 1 );
+
+	result = tableau_test_query_check_value(
+	          values_table,
+	          "bridge_model",
+	          "T35es" );
 
 	TABLEAU_TEST_ASSERT_EQUAL_INT(
 	 "bridge_model",
-	 tableau_test_query_check_value(
-	  values_table,
-	  "bridge_model",
-	  "T35es" ),
+	 result,
 	 1 );
+
+	result = tableau_test_query_check_value(
+	          values_table,
+	          "bridge_firmware_date",
+	          "Jan 01 2020" );
 
 	TABLEAU_TEST_ASSERT_EQUAL_INT(
 	 "bridge_firmware_date",
-	 tableau_test_query_check_value(
-	  values_table,
-	  "bridge_firmware_date",
-	  "Jan 01 2020" ),
+	 result,
 	 1 );
+
+	result = tableau_test_query_check_value(
+	          values_table,
+	          "bridge_firmware_time",
+	          "12:34:56" );
 
 	TABLEAU_TEST_ASSERT_EQUAL_INT(
 	 "bridge_firmware_time",
-	 tableau_test_query_check_value(
-	  values_table,
-	  "bridge_firmware_time",
-	  "12:34:56" ),
+	 result,
 	 1 );
+
+	result = tableau_test_query_check_value(
+	          values_table,
+	          "drive_vendor",
+	          "WDC" );
 
 	TABLEAU_TEST_ASSERT_EQUAL_INT(
 	 "drive_vendor",
-	 tableau_test_query_check_value(
-	  values_table,
-	  "drive_vendor",
-	  "WDC" ),
+	 result,
 	 1 );
+
+	result = tableau_test_query_check_value(
+	          values_table,
+	          "drive_model",
+	          "WD5000AAKS" );
 
 	TABLEAU_TEST_ASSERT_EQUAL_INT(
 	 "drive_model",
-	 tableau_test_query_check_value(
-	  values_table,
-	  "drive_model",
-	  "WD5000AAKS" ),
+	 result,
 	 1 );
+
+	result = tableau_test_query_check_value(
+	          values_table,
+	          "drive_serial_number",
+	          "WD-WCAS81234567" );
 
 	TABLEAU_TEST_ASSERT_EQUAL_INT(
 	 "drive_serial_number",
-	 tableau_test_query_check_value(
-	  values_table,
-	  "drive_serial_number",
-	  "WD-WCAS81234567" ),
+	 result,
 	 1 );
+
+	result = tableau_test_query_check_value(
+	          values_table,
+	          "drive_revision_number",
+	          "01.03B" );
 
 	TABLEAU_TEST_ASSERT_EQUAL_INT(
 	 "drive_revision_number",
-	 tableau_test_query_check_value(
-	  values_table,
-	  "drive_revision_number",
-	  "01.03B" ),
+	 result,
 	 1 );
 
 	/* Test SATA, single-digit stepping/index, flags cleared
@@ -413,60 +457,74 @@ int tableau_test_query_parse_tableau_header(
 	 "error",
 	 error );
 
+	result = tableau_test_query_check_value(
+	          values_table,
+	          "bridge_firmware_stepping",
+	          "5" );
+
 	TABLEAU_TEST_ASSERT_EQUAL_INT(
 	 "bridge_firmware_stepping",
-	 tableau_test_query_check_value(
-	  values_table,
-	  "bridge_firmware_stepping",
-	  "5" ),
+	 result,
 	 1 );
+
+	result = tableau_test_query_check_value(
+	          values_table,
+	          "bridge_channel_index",
+	          "2" );
 
 	TABLEAU_TEST_ASSERT_EQUAL_INT(
 	 "bridge_channel_index",
-	 tableau_test_query_check_value(
-	  values_table,
-	  "bridge_channel_index",
-	  "2" ),
+	 result,
 	 1 );
+
+	result = tableau_test_query_check_value(
+	          values_table,
+	          "bridge_channel_type",
+	          "SATA" );
 
 	TABLEAU_TEST_ASSERT_EQUAL_INT(
 	 "bridge_channel_type",
-	 tableau_test_query_check_value(
-	  values_table,
-	  "bridge_channel_type",
-	  "SATA" ),
+	 result,
 	 1 );
+
+	result = tableau_test_query_check_value(
+	          values_table,
+	          "bridge_debug_firmware",
+	          "false" );
 
 	TABLEAU_TEST_ASSERT_EQUAL_INT(
 	 "bridge_debug_firmware",
-	 tableau_test_query_check_value(
-	  values_table,
-	  "bridge_debug_firmware",
-	  "false" ),
+	 result,
 	 1 );
+
+	result = tableau_test_query_check_value(
+	          values_table,
+	          "bridge_mode_read_only",
+	          "true" );
 
 	TABLEAU_TEST_ASSERT_EQUAL_INT(
 	 "bridge_mode_read_only",
-	 tableau_test_query_check_value(
-	  values_table,
-	  "bridge_mode_read_only",
-	  "true" ),
+	 result,
 	 1 );
+
+	result = tableau_test_query_check_value(
+	          values_table,
+	          "bridge_report_read_only",
+	          "false" );
 
 	TABLEAU_TEST_ASSERT_EQUAL_INT(
 	 "bridge_report_read_only",
-	 tableau_test_query_check_value(
-	  values_table,
-	  "bridge_report_read_only",
-	  "false" ),
+	 result,
 	 1 );
+
+	result = tableau_test_query_check_value(
+	          values_table,
+	          "bridge_report_write_error",
+	          "false" );
 
 	TABLEAU_TEST_ASSERT_EQUAL_INT(
 	 "bridge_report_write_error",
-	 tableau_test_query_check_value(
-	  values_table,
-	  "bridge_report_write_error",
-	  "false" ),
+	 result,
 	 1 );
 
 	/* Test SCSI, USB, and unknown channel types
@@ -488,20 +546,24 @@ int tableau_test_query_parse_tableau_header(
 	 "error",
 	 error );
 
+	result = tableau_test_query_check_value(
+	          values_table,
+	          "bridge_firmware_stepping",
+	          "42" );
+
 	TABLEAU_TEST_ASSERT_EQUAL_INT(
 	 "bridge_firmware_stepping",
-	 tableau_test_query_check_value(
-	  values_table,
-	  "bridge_firmware_stepping",
-	  "42" ),
+	 result,
 	 1 );
+
+	result = tableau_test_query_check_value(
+	          values_table,
+	          "bridge_channel_type",
+	          "SCSI" );
 
 	TABLEAU_TEST_ASSERT_EQUAL_INT(
 	 "bridge_channel_type",
-	 tableau_test_query_check_value(
-	  values_table,
-	  "bridge_channel_type",
-	  "SCSI" ),
+	 result,
 	 1 );
 
 	tableau_header->channel_data = TABLEAU_HEADER_CHANNEL_TYPE_USB;
@@ -520,12 +582,14 @@ int tableau_test_query_parse_tableau_header(
 	 "error",
 	 error );
 
+	result = tableau_test_query_check_value(
+	          values_table,
+	          "bridge_channel_type",
+	          "USB" );
+
 	TABLEAU_TEST_ASSERT_EQUAL_INT(
 	 "bridge_channel_type",
-	 tableau_test_query_check_value(
-	  values_table,
-	  "bridge_channel_type",
-	  "USB" ),
+	 result,
 	 1 );
 
 	tableau_header->channel_data = 0x0f;
@@ -544,12 +608,14 @@ int tableau_test_query_parse_tableau_header(
 	 "error",
 	 error );
 
+	result = tableau_test_query_check_value(
+	          values_table,
+	          "bridge_channel_type",
+	          "Unknown" );
+
 	TABLEAU_TEST_ASSERT_EQUAL_INT(
 	 "bridge_channel_type",
-	 tableau_test_query_check_value(
-	  values_table,
-	  "bridge_channel_type",
-	  "Unknown" ),
+	 result,
 	 1 );
 
 	/* Test error cases
@@ -693,7 +759,7 @@ int tableau_test_query_parse_tableau_header(
 #if defined( HAVE_TABLEAU_TEST_MEMORY ) && defined( OPTIMIZATION_DISABLED )
 
 	for( test_number = 0;
-	     test_number < 10;
+	     test_number < 24;
 	     test_number++ )
 	{
 		/* Test libtableau_query_parse_tableau_header with memcpy failing
@@ -775,6 +841,7 @@ int tableau_test_query_parse_tableau_page(
 	libtableau_security_values_t *security_values = NULL;
 	libtableau_values_table_t *values_table       = NULL;
 	tableau_page_t *tableau_page                  = NULL;
+	void *memset_result                           = NULL;
 	int result                                    = 0;
 
 	/* Initialize test
@@ -827,20 +894,22 @@ int tableau_test_query_parse_tableau_page(
 	 "error",
 	 error );
 
-	if( memory_set(
-	     page_header_data,
-	     0,
-	     sizeof( tableau_page_t ) ) == NULL )
-	{
-		goto on_error;
-	}
-	if( memory_set(
-	     page_data,
-	     0,
-	     sizeof( tableau_page_data_hpa_dco_t ) ) == NULL )
-	{
-		goto on_error;
-	}
+	memset_result = memory_set(
+	                 page_header_data,
+	                 0,
+	                 sizeof( tableau_page_t ) );
+
+	TABLEAU_TEST_ASSERT_IS_NOT_NULL(
+	 "memset_result",
+	 memset_result );
+	memset_result = memory_set(
+	                 page_data,
+	                 0,
+	                 sizeof( tableau_page_data_hpa_dco_t ) );
+
+	TABLEAU_TEST_ASSERT_IS_NOT_NULL(
+	 "memset_result",
+	 memset_result );
 
 	tableau_page = (tableau_page_t *) page_header_data;
 
@@ -1044,6 +1113,7 @@ int tableau_test_query_parse_tableau_page_data_hpa_dco(
 	libtableau_security_values_t *security_values          = NULL;
 	libtableau_values_table_t *values_table                = NULL;
 	tableau_page_data_hpa_dco_t *tableau_page_data_hpa_dco = NULL;
+	void *memset_result                                    = NULL;
 	int result                                             = 0;
 
 #if defined( HAVE_TABLEAU_TEST_MEMORY )
@@ -1101,13 +1171,14 @@ int tableau_test_query_parse_tableau_page_data_hpa_dco(
 	 "error",
 	 error );
 
-	if( memory_set(
-	     hpa_dco_data,
-	     0,
-	     sizeof( tableau_page_data_hpa_dco_t ) ) == NULL )
-	{
-		goto on_error;
-	}
+	memset_result = memory_set(
+	                 hpa_dco_data,
+	                 0,
+	                 sizeof( tableau_page_data_hpa_dco_t ) );
+
+	TABLEAU_TEST_ASSERT_IS_NOT_NULL(
+	 "memset_result",
+	 memset_result );
 
 	tableau_page_data_hpa_dco = (tableau_page_data_hpa_dco_t *) hpa_dco_data;
 
@@ -1128,52 +1199,64 @@ int tableau_test_query_parse_tableau_page_data_hpa_dco(
 	 "error",
 	 error );
 
+	result = tableau_test_query_check_value(
+	          values_table,
+	          "drive_hpa_support",
+	          "false" );
+
 	TABLEAU_TEST_ASSERT_EQUAL_INT(
 	 "drive_hpa_support",
-	 tableau_test_query_check_value(
-	  values_table,
-	  "drive_hpa_support",
-	  "false" ),
+	 result,
 	 1 );
+
+	result = tableau_test_query_check_value(
+	          values_table,
+	          "drive_hpa_in_use",
+	          "false" );
 
 	TABLEAU_TEST_ASSERT_EQUAL_INT(
 	 "drive_hpa_in_use",
-	 tableau_test_query_check_value(
-	  values_table,
-	  "drive_hpa_in_use",
-	  "false" ),
+	 result,
 	 1 );
+
+	result = tableau_test_query_check_value(
+	          values_table,
+	          "drive_dco_support",
+	          "false" );
 
 	TABLEAU_TEST_ASSERT_EQUAL_INT(
 	 "drive_dco_support",
-	 tableau_test_query_check_value(
-	  values_table,
-	  "drive_dco_support",
-	  "false" ),
+	 result,
 	 1 );
+
+	result = tableau_test_query_check_value(
+	          values_table,
+	          "drive_dco_in_use",
+	          "false" );
 
 	TABLEAU_TEST_ASSERT_EQUAL_INT(
 	 "drive_dco_in_use",
-	 tableau_test_query_check_value(
-	  values_table,
-	  "drive_dco_in_use",
-	  "false" ),
+	 result,
 	 1 );
+
+	result = tableau_test_query_check_value(
+	          values_table,
+	          "drive_security_support",
+	          "false" );
 
 	TABLEAU_TEST_ASSERT_EQUAL_INT(
 	 "drive_security_support",
-	 tableau_test_query_check_value(
-	  values_table,
-	  "drive_security_support",
-	  "false" ),
+	 result,
 	 1 );
+
+	result = tableau_test_query_check_value(
+	          values_table,
+	          "drive_security_in_use",
+	          "false" );
 
 	TABLEAU_TEST_ASSERT_EQUAL_INT(
 	 "drive_security_in_use",
-	 tableau_test_query_check_value(
-	  values_table,
-	  "drive_security_in_use",
-	  "false" ),
+	 result,
 	 1 );
 
 	/* Test regular case: all flags set, sector counts, challenge key
@@ -1275,52 +1358,64 @@ int tableau_test_query_parse_tableau_page_data_hpa_dco(
 	 security_values->dco_challenge_key[ 3 ],
 	 0xef );
 
+	result = tableau_test_query_check_value(
+	          values_table,
+	          "drive_hpa_support",
+	          "true" );
+
 	TABLEAU_TEST_ASSERT_EQUAL_INT(
 	 "drive_hpa_support",
-	 tableau_test_query_check_value(
-	  values_table,
-	  "drive_hpa_support",
-	  "true" ),
+	 result,
 	 1 );
+
+	result = tableau_test_query_check_value(
+	          values_table,
+	          "drive_hpa_in_use",
+	          "true" );
 
 	TABLEAU_TEST_ASSERT_EQUAL_INT(
 	 "drive_hpa_in_use",
-	 tableau_test_query_check_value(
-	  values_table,
-	  "drive_hpa_in_use",
-	  "true" ),
+	 result,
 	 1 );
+
+	result = tableau_test_query_check_value(
+	          values_table,
+	          "drive_dco_support",
+	          "true" );
 
 	TABLEAU_TEST_ASSERT_EQUAL_INT(
 	 "drive_dco_support",
-	 tableau_test_query_check_value(
-	  values_table,
-	  "drive_dco_support",
-	  "true" ),
+	 result,
 	 1 );
+
+	result = tableau_test_query_check_value(
+	          values_table,
+	          "drive_dco_in_use",
+	          "true" );
 
 	TABLEAU_TEST_ASSERT_EQUAL_INT(
 	 "drive_dco_in_use",
-	 tableau_test_query_check_value(
-	  values_table,
-	  "drive_dco_in_use",
-	  "true" ),
+	 result,
 	 1 );
+
+	result = tableau_test_query_check_value(
+	          values_table,
+	          "drive_security_support",
+	          "true" );
 
 	TABLEAU_TEST_ASSERT_EQUAL_INT(
 	 "drive_security_support",
-	 tableau_test_query_check_value(
-	  values_table,
-	  "drive_security_support",
-	  "true" ),
+	 result,
 	 1 );
+
+	result = tableau_test_query_check_value(
+	          values_table,
+	          "drive_security_in_use",
+	          "true" );
 
 	TABLEAU_TEST_ASSERT_EQUAL_INT(
 	 "drive_security_in_use",
-	 tableau_test_query_check_value(
-	  values_table,
-	  "drive_security_in_use",
-	  "true" ),
+	 result,
 	 1 );
 
 	/* Test error cases

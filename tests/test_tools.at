@@ -1,0 +1,132 @@
+m4_include([package.m4])
+m4_include([test_macros.at])
+
+AT_TEST_HELPER_FN(
+  [run_tableautools_binary],
+  [path arguments],
+  [Resolves and runs a tableautools binary],
+  [if test -x "$abs_top_builddir/tableautools/$[]1"; then
+    BINARY="$abs_top_builddir/tableautools/$[]1"
+  elif test -x "$abs_top_builddir/tableautools/$[]1.exe"; then
+    # Prevent wine debug messages failing the test.
+    WINEDEBUG=-all
+
+    BINARY="$abs_top_builddir/tableautools/$[]1.exe"
+  else
+    echo "Missing binary: $[]1"
+    exit 127
+  fi
+  shift
+
+  $BINARY "$[]@"
+  ])
+
+dnl Runs a tableautool with the given arguments and checks only the exit status
+dnl Arguments:
+dnl   tool_name
+dnl   arguments
+dnl   expected exit status
+m4_define([RUN_TEST_TABLEAUTOOL_ONLY_STATUS],
+  [m4_ifblank(
+    [$2],
+    [m4_define(
+      [test_description],
+      [$1 without arguments and exit status: $3])],
+    [m4_define(
+      [test_description],
+      [$1 with arguments: $2 and exit status: $3])])
+
+  AT_SETUP(test_description)
+
+  AT_SKIP_IF(
+    [test -n "${SKIP_TOOLS_TESTS}"])
+
+  AT_CHECK(
+    [ath_fn_run_tableautools_binary $1 $2],
+    [$3],
+    [ignore],
+    [ignore])
+
+  AT_CLEANUP])
+
+dnl Wrap m4_define to overwrite AT_TESTSUITE_NAME
+m4_define([_M4_DEFINE_HOOK], m4_defn([m4_define]))
+m4_define([m4_define],
+  [m4_if(
+    [$1],
+    [AT_TESTSUITE_NAME],
+    [_M4_DEFINE_HOOK([$1], [Running tools tests])],
+    [_M4_DEFINE_HOOK([$1], [$2])])])
+
+dnl Redefine AS_BOX to remove the "box"
+m4_undefine([AS_BOX])
+m4_define([AS_BOX], [echo "$1"])
+
+AT_INIT([tools])
+AT_COLOR_TESTS
+
+dnl Rewrite AT_SETUP to change the minimum line length
+m4_define([AT_SETUP],
+  m4_unquote(
+    [m4_bpatsubst(
+      m4_dquote(m4_defn([AT_SETUP])),
+      [47],
+      [72])
+    ])
+  )
+
+SETUP_HELPER_FUNCTIONS
+
+RUN_TEST_BINARIES(
+  [SKIP_TOOLS_TESTS],
+  [tools_getopt tools_info_handle tools_input tools_output tools_signal])
+
+RUN_TEST_TABLEAUTOOL_ONLY_STATUS(
+  [tableauinfo],
+  [-h],
+  [0])
+
+RUN_TEST_TABLEAUTOOL_ONLY_STATUS(
+  [tableauinfo],
+  [-V],
+  [0])
+
+RUN_TEST_TABLEAUTOOL_ONLY_STATUS(
+  [tableauinfo],
+  [-Z],
+  [1])
+
+RUN_TEST_TABLEAUTOOL_ONLY_STATUS(
+  [tableauinfo],
+  [],
+  [1])
+
+RUN_TEST_TABLEAUTOOL_ONLY_STATUS(
+  [tableauinfo],
+  [-v /nonexistent/tableau_device],
+  [1])
+
+RUN_TEST_TABLEAUTOOL_ONLY_STATUS(
+  [tableaucontrol],
+  [-h],
+  [0])
+
+RUN_TEST_TABLEAUTOOL_ONLY_STATUS(
+  [tableaucontrol],
+  [-V],
+  [0])
+
+RUN_TEST_TABLEAUTOOL_ONLY_STATUS(
+  [tableaucontrol],
+  [-Z],
+  [1])
+
+RUN_TEST_TABLEAUTOOL_ONLY_STATUS(
+  [tableaucontrol],
+  [],
+  [1])
+
+RUN_TEST_TABLEAUTOOL_ONLY_STATUS(
+  [tableaucontrol],
+  [-v /nonexistent/tableau_device],
+  [1])

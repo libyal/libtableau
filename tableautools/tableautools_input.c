@@ -108,10 +108,10 @@ int tableautools_input_get_fixed_string_variable(
      system_character_t **fixed_string_variable,
      libcerror_error_t **error )
 {
-
 	system_character_t *end_of_input  = NULL;
 	system_character_t *result_string = NULL;
 	static char *function             = "tableautools_input_get_fixed_string_variable";
+	size_t string_length              = 0;
 	size_t value_length               = 0;
 	ssize_t input_length              = 0;
 	uint8_t value_iterator            = 0;
@@ -138,6 +138,17 @@ int tableautools_input_get_fixed_string_variable(
 
 		return( -1 );
 	}
+	if( input_buffer_size == 0 )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_VALUE_ZERO_OR_LESS,
+		 "%s: invalid input buffer size value zero or less.",
+		 function );
+
+		return( -1 );
+	}
 #if SIZEOF_SIZE_T > SIZEOF_INT
 	if( input_buffer_size > (size_t) INT_MAX )
 #else
@@ -160,6 +171,17 @@ int tableautools_input_get_fixed_string_variable(
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
 		 "%s: invalid request string.",
+		 function );
+
+		return( -1 );
+	}
+	if( values == NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
+		 "%s: invalid values.",
 		 function );
 
 		return( -1 );
@@ -226,10 +248,13 @@ int tableautools_input_get_fixed_string_variable(
 #endif
 		if( result_string != NULL )
 		{
+			string_length = system_string_length(
+			                 input_buffer );
+
 			end_of_input = system_string_search_character(
 			                input_buffer,
 			                (system_character_t) '\n',
-			                input_buffer_size );
+			                string_length );
 
 			/* Input was larger than size of buffer
 			 */
@@ -240,21 +265,27 @@ int tableautools_input_get_fixed_string_variable(
 				while( end_of_input == NULL )
 				{
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
-					file_stream_get_string_wide(
-					 stdin,
-					 input_buffer,
-					 (int) ( input_buffer_size - 1 ) );
+					result_string = file_stream_get_string_wide(
+					                 stdin,
+					                 input_buffer,
+					                 (int) ( input_buffer_size - 1 ) );
 #else
-					file_stream_get_string(
-					 stdin,
-					 input_buffer,
-					 (int) ( input_buffer_size - 1 ) );
+					result_string = file_stream_get_string(
+					                 stdin,
+					                 input_buffer,
+					                 (int) ( input_buffer_size - 1 ) );
 #endif
+					if( result_string == NULL )
+					{
+						break;
+					}
+					string_length = system_string_length(
+					                 input_buffer );
+
 					end_of_input = system_string_search_character(
 					                input_buffer,
 					                (system_character_t) '\n',
-					                input_buffer_size );
-
+					                string_length );
 				}
 				return( -1 );
 			}
@@ -301,6 +332,12 @@ int tableautools_input_get_fixed_string_variable(
 			fprintf(
 			 stream,
 			 "Error reading input, please try again or terminate using Ctrl^C.\n" );
+
+			if( ( feof( stdin ) != 0 )
+			 || ( ferror( stdin ) != 0 ) )
+			{
+				return( -1 );
+			}
 		}
 	}
 	return( 1 );
